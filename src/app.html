@@ -1,0 +1,576 @@
+<div class="flex h-screen bg-slate-50 font-sans text-slate-800 overflow-hidden">
+      
+<!-- SIDEBAR -->
+<aside class="w-64 bg-[#232d3f] text-slate-300 flex flex-col justify-between shrink-0 shadow-xl z-10">
+  <div>
+    <!-- Logo Section -->
+    <div class="h-20 flex items-center px-6 border-b border-slate-700/50 gap-3">
+      <div class="w-10 h-10 rounded bg-[#4F73FF] text-white flex items-center justify-center font-bold text-xl">
+        R
+      </div>
+      <div class="flex flex-col">
+        <span class="text-white font-semibold text-sm leading-tight">Sistema de</span>
+        <span class="text-white font-semibold text-sm leading-tight">Reportes</span>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="p-4 space-y-2 mt-2 text-sm font-medium">
+      <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors">
+        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+        Dashboard
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-[#4F73FF] text-white shadow-md transition-colors">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+        Reportes
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors">
+        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path></svg>
+        Indicadores
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition-colors">
+        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+        Proyectos
+      </a>
+    </nav>
+
+
+  </div>
+
+  <!-- User Profile -->
+  <div class="p-6 border-t border-slate-700/50 flex items-center gap-3">
+    <div class="w-9 h-9 rounded-full bg-green-600 text-white flex items-center justify-center font-semibold text-sm">
+      FA
+    </div>
+    <div class="flex flex-col">
+      <span class="text-white text-sm font-medium leading-tight">Facultad Admin.</span>
+      <span class="text-slate-400 text-xs">Solo lectura</span>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="flex-1 flex flex-col min-w-0 bg-[#F8FAFC]">
+  
+  <!-- Top Header -->
+  <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-8 shrink-0">
+    <div>
+      <div class="text-sm text-slate-500 mb-1">
+        Inicio / <span class="font-semibold text-slate-700">Reportes</span>
+        @if (currentView() === 'detail') {
+          <span class="font-semibold text-slate-700"> / Detalle de Reporte</span>
+        }
+        @if (currentView() === 'graphics') {
+          <span class="font-semibold text-slate-700"> / Gráficos Generales</span>
+        }
+      </div>
+      
+      <div class="flex items-center gap-3">
+        <h1 class="text-2xl font-bold text-[#1e293b]">
+          @if (currentView() === 'list') { Reportes de Avance Consolidado }
+          @if (currentView() === 'detail') { Detalle de Reporte Consolidado }
+          @if (currentView() === 'graphics') { Dashboard de Avance Global }
+        </h1>
+      </div>
+    </div>
+    
+    <div class="flex items-center gap-4">
+      <button class="relative p-2 text-slate-400 hover:text-slate-600 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+        <span class="absolute top-1 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+      </button>
+      <div class="w-9 h-9 rounded-full bg-green-600 text-white flex items-center justify-center font-semibold text-sm shadow-md">
+        FA
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic Content Area -->
+  <div class="flex-1 overflow-auto p-8">
+    
+    @switch (currentView()) {
+      
+      <!-- ================= VIEW: LISTADO ================= -->
+      @case ('list') {
+        <div class="max-w-7xl mx-auto space-y-6 animate-fade-in">
+
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
+              <div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
+                <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-slate-500">Total reportes</p>
+                <h3 class="text-3xl font-bold text-slate-800">{{ stats().total }}</h3>
+              </div>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
+              <div class="w-12 h-12 rounded-lg bg-green-50 flex items-center justify-center">
+                <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-slate-500">Aprobados</p>
+                <h3 class="text-3xl font-bold text-green-600">{{ stats().aprobados }}</h3>
+              </div>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
+              <div class="w-12 h-12 rounded-lg bg-amber-50 flex items-center justify-center">
+                <svg class="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-slate-500">Pendientes</p>
+                <h3 class="text-3xl font-bold text-amber-500">{{ stats().pendientes }}</h3>
+              </div>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-lg bg-red-50 flex items-center justify-center text-red-500 font-bold text-xl">
+                  !
+                </div>
+                <div>
+                  <p class="text-sm font-medium text-slate-500">Observados</p>
+                  <h3 class="text-3xl font-bold text-red-500">{{ stats().observados }}</h3>
+                </div>
+              </div>
+              <button (click)="viewGraphics()" class="px-4 py-2 bg-blue-50 text-blue-600 text-sm font-medium rounded-lg hover:bg-blue-100 transition-colors">
+                Ver gráficos
+              </button>
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-wrap gap-4 items-center justify-between">
+            <div class="flex flex-wrap gap-4 flex-1">
+              <div class="relative w-full max-w-xs">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+                <input type="text" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)" placeholder="Buscar reporte o proyecto..." class="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+              </div>
+              
+              <select [formControl]="filterTypeControl" (change)="filtrarReportes()" class="border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                <option value="">Tipo de reporte</option>
+                <option value="Semanal">Semanal</option>
+                <option value="Mensual">Mensual</option>
+                <option value="Trimestral">Trimestral</option>
+              </select>
+
+              <div class="flex items-center gap-2 border border-slate-200 rounded-lg px-3 py-2 bg-white">
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                <input type="text" placeholder="Fecha inicio" class="text-sm text-slate-600 w-24 outline-none bg-transparent">
+              </div>
+              <div class="flex items-center gap-2 border border-slate-200 rounded-lg px-3 py-2 bg-white">
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                <input type="text" placeholder="Fecha fin" class="text-sm text-slate-600 w-24 outline-none bg-transparent">
+              </div>
+            </div>
+            
+            <button class="px-5 py-2 bg-green-50 text-green-700 border border-green-200 font-medium text-sm rounded-lg hover:bg-green-100 transition-colors flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+              Exportar listado
+            </button>
+          </div>
+
+          <!-- Data Table -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  <th class="px-6 py-4">N°</th>
+                  <th class="px-6 py-4">Tipo de reporte</th>
+                  <th class="px-6 py-4">Periodo</th>
+                  <th class="px-6 py-4">Fecha generación</th>
+                  <th class="px-6 py-4">Estado</th>
+                  <th class="px-6 py-4">Avance</th>
+                  <th class="px-6 py-4 text-center">Detalle</th>
+                </tr>
+              </thead>
+              <tbody class="text-sm text-slate-700 divide-y divide-slate-100">
+                @for (report of filteredReports(); track report.id) {
+                  <tr class="hover:bg-slate-50 transition-colors group">
+                    <td class="px-6 py-4 text-slate-400 font-medium">{{ report.id }}</td>
+                    <td class="px-6 py-4">
+                      <span class="px-3 py-1 rounded-full text-xs font-semibold"
+                            [ngClass]="{
+                              'bg-blue-50 text-blue-600': report.type === 'Semanal',
+                              'bg-green-50 text-green-600': report.type === 'Mensual',
+                              'bg-orange-50 text-orange-600': report.type === 'Trimestral'
+                            }">
+                        {{ report.type }}
+                      </span>
+                    </td>
+                    <td class="px-6 py-4">{{ report.period }}</td>
+                    <td class="px-6 py-4 text-slate-500">{{ report.generationDate }}</td>
+                    <td class="px-6 py-4 font-medium flex items-center gap-2 mt-2">
+                      <span class="w-2 h-2 rounded-full"
+                            [ngClass]="{
+                              'bg-green-500': report.state === 'Aprobado',
+                              'bg-amber-500': report.state === 'Pendiente',
+                              'bg-red-500': report.state === 'Observado'
+                            }"></span>
+                      <span [ngClass]="{
+                              'text-green-700': report.state === 'Aprobado',
+                              'text-amber-700': report.state === 'Pendiente',
+                              'text-red-700': report.state === 'Observado'
+                            }">{{ report.state }}</span>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex items-center gap-3">
+                        <div class="w-24 h-2 bg-slate-100 rounded-full overflow-hidden">
+                          <div class="h-full rounded-full"
+                               [ngClass]="getProgressBarColor(report.progress)"
+                               [style.width.%]="report.progress"></div>
+                        </div>
+                        <span class="font-bold" [ngClass]="getProgressTextColor(report.progress)">{{ report.progress }}%</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 text-center">
+                      <button (click)="viewDetail(report)" class="px-4 py-1.5 border border-blue-200 text-blue-600 rounded-lg hover:bg-blue-50 text-sm font-medium transition-colors">
+                        Ver detalle
+                      </button>
+                    </td>
+                  </tr>
+                }
+                @if (filteredReports().length === 0) {
+                  <tr>
+                    <td colspan="7" class="px-6 py-12 text-center text-slate-500">
+                      No se encontraron reportes que coincidan con la búsqueda.
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Pagination -->
+          <div class="flex items-center justify-between text-sm text-slate-500 pt-2 pb-8">
+            <p>Mostrando {{ filteredReports().length }} de {{ stats().total }} reportes</p>
+            <div class="flex items-center gap-1">
+              <button class="px-3 py-1.5 border border-slate-200 rounded-lg bg-white hover:bg-slate-50 flex items-center gap-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg> Anterior
+              </button>
+              <button class="w-8 h-8 rounded-lg bg-blue-600 text-white font-medium flex items-center justify-center">1</button>
+              <button class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 font-medium flex items-center justify-center">2</button>
+              <button class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 font-medium flex items-center justify-center">3</button>
+              <span class="px-2">...</span>
+              <button class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 font-medium flex items-center justify-center">6</button>
+              <button class="px-3 py-1.5 border border-slate-200 rounded-lg bg-white hover:bg-slate-50 flex items-center gap-1">
+                Siguiente <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      }
+
+      <!-- ================= VIEW: DETALLE ================= -->
+      @case ('detail') {
+        @if (selectedReport(); as report) {
+          <div class="max-w-6xl mx-auto space-y-6 animate-fade-in pb-12">
+            
+            <!-- Top Detail Header Cards -->
+            <div class="bg-white rounded-xl border-l-4 border-l-blue-600 border-y border-r border-slate-200 shadow-sm p-6">
+              <div class="grid grid-cols-5 divide-x divide-slate-100">
+                
+                <div class="px-4 first:pl-0">
+                  <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">TIPO DE REPORTE</p>
+                  <span class="px-3 py-1 inline-block rounded-full text-sm font-semibold"
+                        [ngClass]="{
+                          'bg-blue-50 text-blue-600': report.type === 'Semanal',
+                          'bg-green-50 text-green-600': report.type === 'Mensual',
+                          'bg-orange-50 text-orange-600': report.type === 'Trimestral'
+                        }">
+                    {{ report.type }}
+                  </span>
+                </div>
+                
+                <div class="px-4">
+                  <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">PERÍODO</p>
+                  <p class="text-lg font-bold text-slate-800">{{ report.periodDetail || report.period.split(' — ')[0] }}</p>
+                  <p class="text-xs text-slate-400">{{ report.period }}</p>
+                </div>
+                
+                <div class="px-4">
+                  <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">ESTADO</p>
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border"
+                       [ngClass]="{
+                         'bg-green-50 border-green-200 text-green-700': report.state === 'Aprobado',
+                         'bg-amber-50 border-amber-200 text-amber-700': report.state === 'Pendiente',
+                         'bg-red-50 border-red-200 text-red-700': report.state === 'Observado'
+                       }">
+                    <span class="w-2 h-2 rounded-full"
+                          [ngClass]="{
+                            'bg-green-500': report.state === 'Aprobado',
+                            'bg-amber-500': report.state === 'Pendiente',
+                            'bg-red-500': report.state === 'Observado'
+                          }"></span>
+                    <span class="text-sm font-semibold">{{ report.state }}</span>
+                  </div>
+                </div>
+
+                <div class="px-4">
+                  <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">FECHA DE GENERACIÓN</p>
+                  <p class="text-lg font-bold text-slate-800">{{ report.generationDate }}</p>
+                  <p class="text-xs text-slate-400">Generado por el sistema</p>
+                </div>
+
+                <div class="px-4">
+                  <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">AVANCE GLOBAL</p>
+                  <p class="text-3xl font-bold text-blue-600 leading-none">{{ report.progress }}%</p>
+                  <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
+                     <div class="h-full bg-blue-600 rounded-full" [style.width.%]="report.progress"></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Projects Table -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+                <div class="flex items-center gap-3">
+                   <div class="w-1 h-6 bg-blue-600 rounded-full"></div>
+                   <h2 class="text-lg font-bold text-slate-800">Proyectos incluidos en el reporte</h2>
+                </div>
+                <span class="text-sm text-slate-400">{{ report.projects.length }} proyectos · Solo lectura</span>
+              </div>
+              
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-white border-b border-slate-100 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                    <th class="px-6 py-4">N°</th>
+                    <th class="px-6 py-4">Proyecto</th>
+                    <th class="px-6 py-4">Especialidad</th>
+                    <th class="px-6 py-4">Av. Físico</th>
+                    <th class="px-6 py-4">Av. Financiero</th>
+                    <th class="px-6 py-4">Estado</th>
+                  </tr>
+                </thead>
+                <tbody class="text-sm text-slate-700 divide-y divide-slate-50">
+                  @for (proj of report.projects; track proj.id; let i = $index) {
+                    <tr class="hover:bg-slate-50/50 transition-colors">
+                      <td class="px-6 py-4 text-slate-400 font-medium">{{ (i + 1).toString().padStart(2, '0') }}</td>
+                      <td class="px-6 py-4">
+                        <p class="font-bold text-slate-800">{{ proj.name }}</p>
+                        <p class="text-xs text-slate-400 mt-0.5">{{ proj.code }}</p>
+                      </td>
+                      <td class="px-6 py-4 text-slate-500">{{ proj.specialty }}</td>
+                      
+                      <!-- Avance Físico -->
+                      <td class="px-6 py-4">
+                        <div class="flex items-center gap-2">
+                          <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full"
+                                 [ngClass]="getProgressBarColor(proj.physicalProgress)"
+                                 [style.width.%]="proj.physicalProgress"></div>
+                          </div>
+                          <span class="font-bold text-xs" [ngClass]="getProgressTextColor(proj.physicalProgress)">{{ proj.physicalProgress }}%</span>
+                        </div>
+                      </td>
+
+                      <!-- Avance Financiero -->
+                      <td class="px-6 py-4">
+                        <div class="flex items-center gap-2">
+                          <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full"
+                                 [ngClass]="getProgressBarColor(proj.financialProgress)"
+                                 [style.width.%]="proj.financialProgress"></div>
+                          </div>
+                          <span class="font-bold text-xs" [ngClass]="getProgressTextColor(proj.financialProgress)">{{ proj.financialProgress }}%</span>
+                        </div>
+                      </td>
+
+                      <td class="px-6 py-4 font-medium flex items-center gap-1.5 mt-2">
+                        <span class="w-1.5 h-1.5 rounded-full"
+                              [ngClass]="{
+                                'bg-green-500': proj.state === 'Aprobado',
+                                'bg-amber-500': proj.state === 'Pendiente',
+                                'bg-red-500': proj.state === 'Observado'
+                              }"></span>
+                        <span class="text-xs"
+                              [ngClass]="{
+                                'text-green-700': proj.state === 'Aprobado',
+                                'text-amber-700': proj.state === 'Pendiente',
+                                'text-red-700': proj.state === 'Observado'
+                              }">{{ proj.state }}</span>
+                      </td>
+                    </tr>
+                  }
+                  <!-- Promedio row (simulated) -->
+                  <tr class="bg-blue-50/30">
+                    <td colspan="3" class="px-6 py-3 text-right text-blue-600 font-semibold text-sm">Promedio consolidado</td>
+                    <td class="px-6 py-3 text-blue-600 font-bold text-sm">{{ getAveragePhysical(report) }}%</td>
+                    <td class="px-6 py-3 text-blue-600 font-bold text-sm">{{ getAverageFinancial(report) }}%</td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Bottom Grid: Attachments & Actions -->
+            <div class="grid grid-cols-3 gap-6">
+              
+              <!-- Archivos Adjuntos -->
+              <div class="col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                   <div class="flex items-center gap-3">
+                     <div class="w-1 h-5 bg-slate-400 rounded-full"></div>
+                     <h3 class="text-base font-bold text-slate-800">Archivos adjuntos</h3>
+                   </div>
+                   <span class="px-3 py-1 bg-slate-100 text-slate-500 text-xs font-medium rounded-full">{{ report.attachments.length }} archivos</span>
+                </div>
+                
+                <div class="space-y-3 flex-1">
+                  @for (file of report.attachments; track file.name) {
+                    <div class="flex items-center justify-between p-3 border border-slate-100 rounded-lg hover:border-blue-100 hover:bg-blue-50/30 transition-colors">
+                      <div class="flex items-center gap-4">
+                         <div class="w-10 h-10 rounded bg-slate-50 flex items-center justify-center font-bold text-xs"
+                              [ngClass]="{'text-red-500': file.type === 'PDF', 'text-green-600': file.type === 'XLSX'}">
+                           {{ file.type }}
+                         </div>
+                         <div>
+                           <p class="text-sm font-semibold text-slate-700">{{ file.name }}</p>
+                           <p class="text-xs text-slate-400">{{ file.size }} · Subido {{ file.date }}</p>
+                         </div>
+                      </div>
+                      <button class="text-sm font-semibold text-blue-600 hover:text-blue-800">Descargar</button>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Acciones -->
+              <div class="col-span-1 bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+                 <div class="flex items-center gap-3 mb-6">
+                   <div class="w-1 h-5 bg-slate-400 rounded-full"></div>
+                   <h3 class="text-base font-bold text-slate-800">Acciones del reporte</h3>
+                 </div>
+                 
+                 <div class="grid grid-cols-2 gap-3 mb-4">
+                   <button class="flex items-center justify-center gap-2 py-3 bg-red-50 text-red-600 border border-red-100 rounded-lg text-sm font-bold hover:bg-red-100 transition-colors">
+                     <span class="bg-red-600 text-white text-[10px] px-1.5 py-0.5 rounded">P</span> Exportar PDF
+                   </button>
+                   <button class="flex items-center justify-center gap-2 py-3 bg-green-50 text-green-700 border border-green-100 rounded-lg text-sm font-bold hover:bg-green-100 transition-colors">
+                     <span class="bg-green-600 text-white text-[10px] px-1.5 py-0.5 rounded">X</span> Exportar Excel
+                   </button>
+                 </div>
+                 
+                 <div class="mt-auto">
+                   <button (click)="goBack()" class="w-full py-3 border border-slate-200 text-slate-600 rounded-lg font-bold text-sm hover:bg-slate-50 transition-colors flex items-center justify-center gap-2">
+                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                     Volver al listado
+                   </button>
+                 </div>
+              </div>
+
+            </div>
+
+            <!-- Alert / Observation -->
+            @if (hasObservaciones(report)) {
+              <div class="bg-red-50 border border-red-200 rounded-xl p-5 flex items-start gap-4 shadow-sm">
+                 <div class="text-red-500 font-bold pt-0.5">
+                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                 </div>
+                 <div>
+                   <p class="text-sm text-red-800 font-bold mb-1">Observación:</p>
+                   <p class="text-sm text-red-700">Algunos proyectos presentan avance físico por debajo del umbral esperado del 60%.<br>
+                   Se recomienda revisión y seguimiento por parte del Especialista de Comité de Evaluación antes de aprobar el reporte.</p>
+                 </div>
+              </div>
+            }
+
+          </div>
+        }
+      }
+
+      <!-- ================= VIEW: GRÁFICOS (HU-11) ================= -->
+      @case ('graphics') {
+        <div class="max-w-5xl mx-auto space-y-6 animate-fade-in">
+          
+          <div class="flex items-center justify-between mb-8">
+            <h2 class="text-xl font-bold text-slate-800">Resumen Analítico del Portafolio</h2>
+            <button (click)="goBack()" class="px-4 py-2 border border-slate-200 text-slate-600 rounded-lg font-medium text-sm hover:bg-slate-50 transition-colors flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+              Volver al listado
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-6">
+            
+            <!-- Chart 1: Simulated Bar Chart -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+              <h3 class="font-bold text-slate-700 mb-6">Avance Promedio por Especialidad</h3>
+              <div class="space-y-4">
+                <!-- Bar 1 -->
+                <div>
+                  <div class="flex justify-between text-xs text-slate-500 mb-1">
+                    <span>Ing. Civil</span>
+                    <span class="font-bold text-slate-700">82%</span>
+                  </div>
+                  <div class="w-full bg-slate-100 rounded-full h-3">
+                    <div class="bg-blue-600 h-3 rounded-full" style="width: 82%"></div>
+                  </div>
+                </div>
+                <!-- Bar 2 -->
+                <div>
+                  <div class="flex justify-between text-xs text-slate-500 mb-1">
+                    <span>Arquitectura</span>
+                    <span class="font-bold text-slate-700">65%</span>
+                  </div>
+                  <div class="w-full bg-slate-100 rounded-full h-3">
+                    <div class="bg-amber-500 h-3 rounded-full" style="width: 65%"></div>
+                  </div>
+                </div>
+                <!-- Bar 3 -->
+                <div>
+                  <div class="flex justify-between text-xs text-slate-500 mb-1">
+                    <span>Ing. Sanitaria</span>
+                    <span class="font-bold text-slate-700">75%</span>
+                  </div>
+                  <div class="w-full bg-slate-100 rounded-full h-3">
+                    <div class="bg-green-500 h-3 rounded-full" style="width: 75%"></div>
+                  </div>
+                </div>
+                <!-- Bar 4 -->
+                <div>
+                  <div class="flex justify-between text-xs text-slate-500 mb-1">
+                    <span>Ing. Ambiental</span>
+                    <span class="font-bold text-slate-700">90%</span>
+                  </div>
+                  <div class="w-full bg-slate-100 rounded-full h-3">
+                    <div class="bg-blue-500 h-3 rounded-full" style="width: 90%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart 2: Simulated Health Indicator -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col items-center justify-center">
+              <h3 class="font-bold text-slate-700 mb-6 self-start">Salud del Portafolio (Estados)</h3>
+              
+              <div class="relative w-48 h-48 rounded-full border-[16px] border-slate-100 flex items-center justify-center">
+                <!-- Simulated donut segments using raw CSS would be complex in inline HTML without extra classes, so we use a simpler visual -->
+                <div class="absolute inset-0 rounded-full border-[16px] border-green-500 border-r-transparent border-b-transparent transform -rotate-45"></div>
+                <div class="absolute inset-0 rounded-full border-[16px] border-amber-400 border-l-transparent border-t-transparent border-b-transparent transform rotate-12"></div>
+                <div class="text-center">
+                  <span class="block text-3xl font-bold text-slate-800">{{ stats().total }}</span>
+                  <span class="block text-xs text-slate-500">Proyectos<br>Totales</span>
+                </div>
+              </div>
+
+              <div class="flex gap-4 mt-8 w-full justify-center">
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-green-500"></span><span class="text-xs text-slate-600">Al día ({{stats().aprobados}})</span></div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-400"></span><span class="text-xs text-slate-600">Riesgo ({{stats().pendientes}})</span></div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-500"></span><span class="text-xs text-slate-600">Retraso ({{stats().observados}})</span></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      }
+    }
+  </div>
+</main>
+</div>
